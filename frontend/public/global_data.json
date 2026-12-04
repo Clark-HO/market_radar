@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03 10:04",
+  "last_updated": "2026-12-04 16:44",
   "events": [
     {
       "event": "CES 消費電子展 2027",
@@ -8,34 +8,34 @@
       "theme": "AI 硬體 / 智慧家庭 / 電動車",
       "description": "全球最大消費電子展。聚焦 AI PC、穿戴裝置與車用電子新品發表。",
       "status": "Upcoming",
-      "days_to_go": 39,
+      "days_to_go": 38,
       "chains": [
         {
           "us_stock": {
             "symbol": "NVDA",
             "name": "輝達",
-            "price": 151.72,
-            "change": 0.86
+            "price": 138.57,
+            "change": -7.51
           },
           "tw_sector": "AI 晶片",
           "tw_stocks": [
             {
               "ticker": "2330",
-              "price": 2315.0,
-              "change": 0.87,
-              "signal": "Neutral"
+              "price": 2260.0,
+              "change": -2.8,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "2454",
-              "price": 3995.0,
-              "change": 2.04,
-              "signal": "Neutral"
+              "price": 3850.0,
+              "change": -3.87,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "3231",
-              "price": 167.0,
-              "change": 1.83,
-              "signal": "Neutral"
+              "price": 164.0,
+              "change": -1.5,
+              "signal": "Risk Alert"
             }
           ]
         },
@@ -43,22 +43,22 @@
           "us_stock": {
             "symbol": "INTC",
             "name": "英特爾",
-            "price": 60.5,
-            "change": 1.2
+            "price": 59.19,
+            "change": -5.66
           },
           "tw_sector": "PC 供應鏈",
           "tw_stocks": [
             {
               "ticker": "2357",
-              "price": 818.0,
-              "change": 1.74,
-              "signal": "Neutral"
+              "price": 798.0,
+              "change": -1.97,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "2353",
-              "price": 29.05,
-              "change": 4.5,
-              "signal": "Neutral"
+              "price": 28.3,
+              "change": -2.92,
+              "signal": "Risk Alert"
             }
           ]
         }
@@ -71,33 +71,33 @@
       "theme": "6G / Wi-Fi 7 / 邊緣 AI",
       "description": "全球最大通訊展。聚焦非地面網路 (NTN) 與終端 AI 應用。觀察網通設備升級潮。",
       "status": "Upcoming",
-      "days_to_go": 67,
+      "days_to_go": 66,
       "chains": [
         {
           "us_stock": {
             "symbol": "QCOM",
             "name": "高通",
-            "price": 166.6,
-            "change": 0.37
+            "price": 165.82,
+            "change": -1.29
           },
           "tw_sector": "IC 設計",
           "tw_stocks": [
             {
               "ticker": "2454",
-              "price": 3995.0,
-              "change": 2.04,
+              "price": 3850.0,
+              "change": -3.87,
               "signal": "Neutral"
             },
             {
               "ticker": "2379",
-              "price": 709.0,
-              "change": -2.61,
+              "price": 696.0,
+              "change": -2.11,
               "signal": "Neutral"
             },
             {
               "ticker": "3105",
-              "price": 612.0,
-              "change": 9.09,
+              "price": 584.0,
+              "change": -4.11,
               "signal": "Neutral"
             }
           ]
@@ -106,22 +106,22 @@
           "us_stock": {
             "symbol": "AVGO",
             "name": "博通",
-            "price": 340.36,
-            "change": 1.24
+            "price": 317.65,
+            "change": -7.53
           },
           "tw_sector": "網通設備",
           "tw_stocks": [
             {
               "ticker": "5388",
-              "price": 69.5,
-              "change": 1.61,
-              "signal": "Neutral"
+              "price": 68.9,
+              "change": -0.58,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "6285",
-              "price": 220.5,
-              "change": 6.27,
-              "signal": "Neutral"
+              "price": 207.0,
+              "change": -5.91,
+              "signal": "Risk Alert"
             }
           ]
         }
@@ -134,40 +134,40 @@
       "theme": "Blackwell Ultra / Rubin GPU / AI 推論",
       "description": "AI 界的伍茲塔克。黃仁勳揭曉下一代 AI 推論晶片與 Sovereign AI 戰略。",
       "status": "Upcoming",
-      "days_to_go": 95,
+      "days_to_go": 94,
       "chains": [
         {
           "us_stock": {
             "symbol": "NVDA",
             "name": "輝達",
-            "price": 151.72,
-            "change": 0.86
+            "price": 138.57,
+            "change": -7.51
           },
           "tw_sector": "AI 伺服器",
           "tw_stocks": [
             {
               "ticker": "2330",
-              "price": 2315.0,
-              "change": 0.87,
-              "signal": "Neutral"
+              "price": 2260.0,
+              "change": -2.8,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "2382",
-              "price": 278.0,
-              "change": 1.65,
-              "signal": "Neutral"
+              "price": 270.0,
+              "change": -3.23,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "3231",
-              "price": 167.0,
-              "change": 1.83,
-              "signal": "Neutral"
+              "price": 164.0,
+              "change": -1.5,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "6669",
-              "price": 1640.0,
-              "change": 5.13,
-              "signal": "Neutral"
+              "price": 1550.0,
+              "change": -6.06,
+              "signal": "Risk Alert"
             }
           ]
         },
@@ -175,22 +175,22 @@
           "us_stock": {
             "symbol": "SMCI",
             "name": "美超微",
-            "price": 25.58,
-            "change": 0.31
+            "price": 24.56,
+            "change": -5.54
           },
           "tw_sector": "伺服器代工",
           "tw_stocks": [
             {
               "ticker": "2376",
-              "price": 270.5,
-              "change": 2.08,
-              "signal": "Neutral"
+              "price": 258.5,
+              "change": -4.61,
+              "signal": "Risk Alert"
             },
             {
               "ticker": "2324",
-              "price": 26.85,
-              "change": 2.87,
-              "signal": "Neutral"
+              "price": 26.3,
+              "change": -2.05,
+              "signal": "Risk Alert"
             }
           ]
         }
@@ -203,27 +203,27 @@
       "theme": "Gemini / Android / AI Agent",
       "description": "Google 軟體火力展示。關注 Pixel 手機的 AI 整合與各種 Agent 應用。",
       "status": "Upcoming",
-      "days_to_go": 158,
+      "days_to_go": 157,
       "chains": [
         {
           "us_stock": {
             "symbol": "GOOGL",
             "name": "Alphabet",
-            "price": 291.63,
-            "change": 0.39
+            "price": 287.8,
+            "change": -1.2
           },
           "tw_sector": "安卓生態系",
           "tw_stocks": [
             {
               "ticker": "2357",
-              "price": 818.0,
-              "change": 1.74,
+              "price": 798.0,
+              "change": -1.97,
               "signal": "Neutral"
             },
             {
               "ticker": "2498",
-              "price": 35.15,
-              "change": 4.77,
+              "price": 34.8,
+              "change": -1.56,
               "signal": "Neutral"
             }
           ]
