@@ -1,20 +1,14 @@
 {
-    "last_updated": "2026-12-16 03:35",
+    "last_updated": "2026-12-16 18:46",
     "market_status": {
-        "taiex_close": 36102.06,
-        "change": -926.11,
-        "change_percent": -2.5,
-        "high": 36711.92,
+        "taiex_close": 36866.52,
+        "change": 764.46,
+        "change_percent": 2.12,
+        "high": 36947.41,
         "low": 34847.88,
-        "volume": 6280.25862366
+        "volume": 8955.44782252
     },
     "history": [
-        {
-            "date": "2026-11-18",
-            "close": 40194.91,
-            "volume": 10751.74308798,
-            "change": 102.8
-        },
         {
             "date": "2026-11-19",
             "close": 38426.89,
@@ -128,24 +122,30 @@
             "close": 36102.06,
             "volume": 6280.25862366,
             "change": -926.11
+        },
+        {
+            "date": "2026-12-16",
+            "close": 36866.52,
+            "volume": 8955.44782252,
+            "change": 764.46
         }
     ],
     "institutional": [
         {
             "name": "外資",
-            "net": -89.77
+            "net": 0.56
         },
         {
             "name": "投信",
-            "net": -198.7
+            "net": 11.82
         },
         {
             "name": "自營商",
-            "net": 5.33
+            "net": 33.75
         }
     ],
     "chips": {
-        "futures_net_oi": -93429,
+        "futures_net_oi": -99571,
         "futures_status": "Bearish",
         "futures_color": "green"
     },
@@ -156,32 +156,32 @@
     "sector_flow": [
         {
             "name": "電子指數          ",
-            "ratio": 44.3,
+            "ratio": 44.5,
             "trend": "Hot"
         },
         {
             "name": "半導體指數        ",
-            "ratio": 20.3,
+            "ratio": 20.8,
             "trend": "Normal"
         },
         {
             "name": "電子零組件指數    ",
-            "ratio": 12.8,
+            "ratio": 11.8,
             "trend": "Normal"
         },
         {
             "name": "電腦及週邊設備指數",
-            "ratio": 3.3,
+            "ratio": 3.6,
             "trend": "Cool"
         },
         {
-            "name": "通信網路指數      ",
-            "ratio": 2.4,
+            "name": "金融保險指數      ",
+            "ratio": 2.7,
             "trend": "Cool"
         },
         {
             "name": "其他",
-            "ratio": 16.9,
+            "ratio": 16.5,
             "trend": "Normal"
         }
     ]
