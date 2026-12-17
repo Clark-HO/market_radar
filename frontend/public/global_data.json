@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16 18:46",
+  "last_updated": "2026-12-17 15:00",
   "events": [
     {
       "event": "CES 消費電子展 2027",
@@ -8,7 +8,7 @@
       "theme": "AI 硬體 / 智慧家庭 / 電動車",
       "description": "全球最大消費電子展。聚焦 AI PC、穿戴裝置與車用電子新品發表。",
       "status": "Upcoming",
-      "days_to_go": 26,
+      "days_to_go": 25,
       "chains": [
         {
           "us_stock": {
@@ -71,7 +71,7 @@
       "theme": "6G / Wi-Fi 7 / 邊緣 AI",
       "description": "全球最大通訊展。聚焦非地面網路 (NTN) 與終端 AI 應用。觀察網通設備升級潮。",
       "status": "Upcoming",
-      "days_to_go": 54,
+      "days_to_go": 53,
       "chains": [
         {
           "us_stock": {
@@ -134,7 +134,7 @@
       "theme": "Blackwell Ultra / Rubin GPU / AI 推論",
       "description": "AI 界的伍茲塔克。黃仁勳揭曉下一代 AI 推論晶片與 Sovereign AI 戰略。",
       "status": "Upcoming",
-      "days_to_go": 82,
+      "days_to_go": 81,
       "chains": [
         {
           "us_stock": {
@@ -203,7 +203,7 @@
       "theme": "Gemini / Android / AI Agent",
       "description": "Google 軟體火力展示。關注 Pixel 手機的 AI 整合與各種 Agent 應用。",
       "status": "Upcoming",
-      "days_to_go": 145,
+      "days_to_go": 144,
       "chains": [
         {
           "us_stock": {
@@ -222,6 +222,109 @@
             },
             {
               "ticker": "2498",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "Computex 台北國際電腦展 2027",
+      "date": "2027-06-14",
+      "end_date": "2027-06-18",
+      "theme": "AI PC / Copilot+ / 伺服器",
+      "description": "台灣主場優勢。AMD, Intel, Qualcomm 執行長齊聚台北，發布 AI PC 新品。",
+      "status": "Upcoming",
+      "days_to_go": 179,
+      "chains": [
+        {
+          "us_stock": {
+            "symbol": "MSFT",
+            "name": "微軟",
+            "price": 0,
+            "change": 0
+          },
+          "tw_sector": "AI PC 供應鏈",
+          "tw_stocks": [
+            {
+              "ticker": "2353",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            },
+            {
+              "ticker": "2357",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            },
+            {
+              "ticker": "2301",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            }
+          ]
+        },
+        {
+          "us_stock": {
+            "symbol": "AMD",
+            "name": "超微",
+            "price": 0,
+            "change": 0
+          },
+          "tw_sector": "HPC 運算",
+          "tw_stocks": [
+            {
+              "ticker": "2330",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            },
+            {
+              "ticker": "3711",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "event": "Apple WWDC 開發者大會 2027",
+      "date": "2027-06-14",
+      "end_date": "2027-06-18",
+      "theme": "iOS / macOS / Siri LLM",
+      "description": "蘋果 AI 戰略關鍵時刻。預期發布裝置端 (On-device) AI 新功能。",
+      "status": "Upcoming",
+      "days_to_go": 179,
+      "chains": [
+        {
+          "us_stock": {
+            "symbol": "AAPL",
+            "name": "蘋果",
+            "price": 0,
+            "change": 0
+          },
+          "tw_sector": "蘋果供應鏈",
+          "tw_stocks": [
+            {
+              "ticker": "2317",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            },
+            {
+              "ticker": "3008",
+              "price": 0,
+              "change": 0,
+              "signal": "Neutral"
+            },
+            {
+              "ticker": "4938",
               "price": 0,
               "change": 0,
               "signal": "Neutral"
