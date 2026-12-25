@@ -1,5 +1,5 @@
 {
-    "last_updated": "2026-12-24 15:31",
+    "last_updated": "2026-12-25 15:35",
     "market_status": {
         "taiex_close": 38040.02,
         "change": 768.89,
@@ -145,9 +145,9 @@
         }
     ],
     "chips": {
-        "futures_net_oi": -99484,
-        "futures_status": "Bearish",
-        "futures_color": "green"
+        "futures_net_oi": "N/A",
+        "futures_status": "N/A",
+        "futures_color": "gray"
     },
     "currency": {
         "usd_twd": 32.5,
