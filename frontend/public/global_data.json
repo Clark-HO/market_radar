@@ -3,12 +3,12 @@
   "events": [
     {
       "event": "CES 消費電子展 2027",
-      "date": "2027-01-11",
-      "end_date": "2027-01-14",
+      "date": "2027-01-06",
+      "end_date": "2027-01-09",
       "theme": "AI 硬體 / 智慧家庭 / 電動車",
       "description": "全球最大消費電子展。聚焦 AI PC、穿戴裝置與車用電子新品發表。",
       "status": "Imminent",
-      "days_to_go": 13,
+      "days_to_go": 8,
       "chains": [
         {
           "us_stock": {
@@ -62,16 +62,18 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "official",
+      "date_source": "https://www.ces.tech/About-CES/About-CES/"
     },
     {
       "event": "MWC 世界行動通訊大會 2027",
-      "date": "2027-02-08",
-      "end_date": "2027-02-11",
+      "date": "2027-03-01",
+      "end_date": "2027-03-04",
       "theme": "6G / Wi-Fi 7 / 邊緣 AI",
       "description": "全球最大通訊展。聚焦非地面網路 (NTN) 與終端 AI 應用。觀察網通設備升級潮。",
       "status": "Upcoming",
-      "days_to_go": 41,
+      "days_to_go": 62,
       "chains": [
         {
           "us_stock": {
@@ -125,16 +127,18 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "official",
+      "date_source": "https://www.mwcbarcelona.com/about"
     },
     {
       "event": "NVIDIA GTC 大會 2027",
-      "date": "2027-03-08",
-      "end_date": "2027-03-11",
+      "date": "2027-03-15",
+      "end_date": "2027-03-18",
       "theme": "Blackwell Ultra / Rubin GPU / AI 推論",
       "description": "AI 界的伍茲塔克。黃仁勳揭曉下一代 AI 推論晶片與 Sovereign AI 戰略。",
       "status": "Upcoming",
-      "days_to_go": 69,
+      "days_to_go": 76,
       "chains": [
         {
           "us_stock": {
@@ -194,7 +198,9 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "official",
+      "date_source": "https://www.nvidia.com/gtc/faq/"
     },
     {
       "event": "Google I/O 開發者大會 2027",
@@ -202,7 +208,7 @@
       "end_date": "2027-05-11",
       "theme": "Gemini / Android / AI Agent",
       "description": "Google 軟體火力展示。關注 Pixel 手機的 AI 整合與各種 Agent 應用。",
-      "status": "Upcoming",
+      "status": "Unconfirmed",
       "days_to_go": 132,
       "chains": [
         {
@@ -228,7 +234,9 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "unverified",
+      "date_source": null
     },
     {
       "event": "Computex 台北國際電腦展 2027",
@@ -236,7 +244,7 @@
       "end_date": "2027-06-18",
       "theme": "AI PC / Copilot+ / 伺服器",
       "description": "台灣主場優勢。AMD, Intel, Qualcomm 執行長齊聚台北，發布 AI PC 新品。",
-      "status": "Upcoming",
+      "status": "Unconfirmed",
       "days_to_go": 167,
       "chains": [
         {
@@ -291,7 +299,9 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "unverified",
+      "date_source": null
     },
     {
       "event": "Apple WWDC 開發者大會 2027",
@@ -299,7 +309,7 @@
       "end_date": "2027-06-18",
       "theme": "iOS / macOS / Siri LLM",
       "description": "蘋果 AI 戰略關鍵時刻。預期發布裝置端 (On-device) AI 新功能。",
-      "status": "Upcoming",
+      "status": "Unconfirmed",
       "days_to_go": 167,
       "chains": [
         {
@@ -331,7 +341,9 @@
             }
           ]
         }
-      ]
+      ],
+      "date_status": "unverified",
+      "date_source": null
     }
   ]
 }

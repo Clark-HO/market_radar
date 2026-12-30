@@ -4,7 +4,7 @@ Event Scraper — 自動抓取科技展會日期，結合台灣供應鏈模板�
 策略：
   1. 供應鏈對應關係相對穩定（年年差不多），用模板維護
   2. 展會日期每年變動，用爬蟲從官網 / 可靠來源抓取
-  3. 若爬蟲失敗，用去年日期 +1 年做估計值
+  3. 優先使用已人工核對的官方日期；爬蟲失敗時保留已確認／擷取的日期，否則標示估計值
   4. 整合進 GitHub Actions 週排程（每週一跑一次）
 """
 
@@ -12,8 +12,6 @@ import json
 import os
 import re
 import datetime
-import requests
-from bs4 import BeautifulSoup
 
 # --- Configuration ---
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -120,55 +118,84 @@ CONFERENCE_TEMPLATES = [
 ]
 
 
+
+# Official conference/expo dates manually verified 2026-12-29.
+# Year-specific overrides are authoritative until reviewed against a new official announcement.
+# GTC excludes the March 14 pre-conference workshops.
+OFFICIAL_DATES = {
+    ("ces", 2027): ("2027-01-06", "2027-01-09", "https://www.ces.tech/About-CES/About-CES/"),
+    ("mwc", 2027): ("2027-03-01", "2027-03-04", "https://www.mwcbarcelona.com/about"),
+    ("gtc", 2027): ("2027-03-15", "2027-03-18", "https://www.nvidia.com/gtc/faq/"),
+}
+
+
+def _valid_range(start, end, year):
+    return start.year == year and end.year == year and start <= end
+
+
+def _stored_range(event, year):
+    try:
+        start = datetime.date.fromisoformat(event["date"])
+        end = datetime.date.fromisoformat(event["end_date"])
+        return (start, end) if _valid_range(start, end, year) else None
+    except (ValueError, TypeError, KeyError):
+        return None
+
+
+def _load_previous_events():
+    # A missing file is normal on a clean setup. Do not overwrite a corrupt existing file.
+    try:
+        with open(EVENTS_JSON_PATH, encoding="utf-8") as f:
+            events = json.load(f)
+    except FileNotFoundError:
+        return {}
+    if not isinstance(events, list):
+        raise ValueError("events.json must contain a list")
+    return {event["event"]: event for event in events}
+
+
 # --- 2. Date Scraping Functions ---
 
 def _extract_dates_from_text(text, year):
-    """
-    Try to find date patterns like:
-    - 'January 7-10, 2027'
-    - 'Jan 7 – 10, 2027'
-    - 'March 18-21, 2027'
-    - '2027.03.18 - 2027.03.21'
-    - '6/2 - 6/6'
-    Returns (start_date, end_date) or None.
-    """
-    # Pattern 1: 'Month D-D, YYYY' or 'Month D – D, YYYY'
-    pattern1 = r'(January|February|March|April|May|June|July|August|September|October|November|December|' \
-               r'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*[-–—]\s*(\d{1,2}),?\s*(\d{4})'
-    match = re.search(pattern1, text, re.IGNORECASE)
-    if match:
-        month_str, start_day, end_day, yr = match.groups()
-        try:
-            start = datetime.datetime.strptime(f"{month_str} {start_day} {yr}", "%B %d %Y").date()
-        except ValueError:
-            start = datetime.datetime.strptime(f"{month_str} {start_day} {yr}", "%b %d %Y").date()
-        end = start.replace(day=int(end_day))
-        return start, end
+    """Return a unique, valid date range for the requested year, not the first range on the page."""
+    month = r"(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    dash = r"\s*[-–—]\s*"
+    patterns = [
+        (month + r"\.?\s+(\d{1,2})" + dash + r"(\d{1,2}),?\s*(\d{4})", "same"),
+        (r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})" + dash + r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})", "iso"),
+        (month + r"\.?\s+(\d{1,2})" + dash + month + r"\.?\s+(\d{1,2}),?\s*(\d{4})", "cross"),
+        # European ordering, e.g. 1 - 4 March, 2027.
+        (r"(\d{1,2})" + dash + r"(\d{1,2})\s+" + month + r"\.?,?\s*(\d{4})", "day_first"),
+    ]
 
-    # Pattern 2: 'YYYY-MM-DD' or 'YYYY.MM.DD'
-    pattern2 = r'(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})\s*[-–—]\s*(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})'
-    match = re.search(pattern2, text)
-    if match:
-        y1, m1, d1, y2, m2, d2 = [int(x) for x in match.groups()]
-        return datetime.date(y1, m1, d1), datetime.date(y2, m2, d2)
+    def month_number(value):
+        return datetime.datetime.strptime(value[:3], "%b").month
 
-    # Pattern 3: 'Month D - Month D, YYYY'
-    pattern3 = r'(January|February|March|April|May|June|July|August|September|October|November|December|' \
-               r'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*[-–—]\s*' \
-               r'(January|February|March|April|May|June|July|August|September|October|November|December|' \
-               r'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s*(\d{4})'
-    match = re.search(pattern3, text, re.IGNORECASE)
-    if match:
-        m1_str, d1, m2_str, d2, yr = match.groups()
-        try:
-            start = datetime.datetime.strptime(f"{m1_str} {d1} {yr}", "%B %d %Y").date()
-            end = datetime.datetime.strptime(f"{m2_str} {d2} {yr}", "%B %d %Y").date()
-        except ValueError:
-            start = datetime.datetime.strptime(f"{m1_str} {d1} {yr}", "%b %d %Y").date()
-            end = datetime.datetime.strptime(f"{m2_str} {d2} {yr}", "%b %d %Y").date()
-        return start, end
-
-    return None
+    candidates = set()
+    for pattern, kind in patterns:
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            try:
+                groups = match.groups()
+                if kind == "iso":
+                    y1, m1, d1, y2, m2, d2 = map(int, groups)
+                    start, end = datetime.date(y1, m1, d1), datetime.date(y2, m2, d2)
+                elif kind == "cross":
+                    m1, d1, m2, d2, yr = groups
+                    start = datetime.date(int(yr), month_number(m1), int(d1))
+                    end = datetime.date(int(yr), month_number(m2), int(d2))
+                else:
+                    if kind == "day_first":
+                        d1, d2, m, yr = groups
+                    else:
+                        m, d1, d2, yr = groups
+                    start = datetime.date(int(yr), month_number(m), int(d1))
+                    end = datetime.date(int(yr), month_number(m), int(d2))
+                if _valid_range(start, end, year):
+                    candidates.add((start, end))
+            except ValueError:
+                continue
+    # Multiple different dates can indicate workshops, registration dates, or old announcements.
+    return next(iter(candidates)) if len(candidates) == 1 else None
 
 
 def scrape_conference_dates(conf, target_year):
@@ -183,6 +210,9 @@ def scrape_conference_dates(conf, target_year):
         return None
 
     try:
+        import requests
+        from bs4 import BeautifulSoup
+
         resp = requests.get(url, headers=HEADERS, timeout=10, allow_redirects=True)
         resp.raise_for_status()
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -245,41 +275,55 @@ def estimate_dates(conf, target_year):
 
 # --- 3. Main Pipeline ---
 
+def select_dates(conf, year, previous):
+    """Keep explicit official dates; never replace a valid prior sourced range with a guess."""
+    official = OFFICIAL_DATES.get((conf["id"], year))
+    if official:
+        start, end, source = official
+        return datetime.date.fromisoformat(start), datetime.date.fromisoformat(end), "official", source
+
+    result = scrape_conference_dates(conf, year)
+    if result and _valid_range(*result, year):
+        return (*result, "scraped", conf["scrape_url"])
+
+    if previous and previous.get("date_status") in ("official", "scraped") and previous.get("date_source"):
+        saved = _stored_range(previous, year)
+        if saved:
+            print(f"   [{conf['id']}] Scrape unavailable; retaining previous sourced dates")
+            return (*saved, previous["date_status"], previous["date_source"])
+
+    start, end = estimate_dates(conf, year)
+    print(f"   [{conf['id']}] Estimated dates: {start} ~ {end}")
+    return start, end, "estimated", None
+
+
 def generate_events(target_year=None):
-    """
-    Main function: scrape dates + merge with supply chain templates → events.json
-    """
+    """Scrape dates + merge with supply chain templates → events.json."""
+    now = datetime.datetime.now()
     if target_year is None:
-        now = datetime.datetime.now()
         target_year = now.year
-        # If we're in Q4, also look for next year's events
-        current_month = now.month
 
     print(f"[Event Scraper] Scanning conferences for {target_year}...")
-
+    previous_events = _load_previous_events()
     events = []
     years_to_scan = [target_year]
-    # If it's after September, also scan next year
-    if datetime.datetime.now().month >= 9:
+    if now.month >= 9:
         years_to_scan.append(target_year + 1)
 
     for year in years_to_scan:
         for conf in CONFERENCE_TEMPLATES:
-            # Try scraping first
-            result = scrape_conference_dates(conf, year)
-
-            if result:
-                start_date, end_date = result
-            else:
-                # Fallback to estimated dates
-                start_date, end_date = estimate_dates(conf, year)
-                print(f"   📅 [{conf['id']}] Using estimated dates: {start_date} ~ {end_date}")
+            name = f"{conf['event']} {year}"
+            start_date, end_date, date_status, date_source = select_dates(
+                conf, year, previous_events.get(name)
+            )
 
             # Build event entry (same structure as events.json)
             event = {
                 "event": f"{conf['event']} {year}",
                 "date": start_date.strftime("%Y-%m-%d"),
                 "end_date": end_date.strftime("%Y-%m-%d"),
+                "date_status": date_status,
+                "date_source": date_source,
                 "theme": conf["theme"],
                 "description": conf["description"],
                 "supply_chain": conf["supply_chain"]
@@ -290,8 +334,10 @@ def generate_events(target_year=None):
     events.sort(key=lambda e: e["date"])
 
     # Save
-    with open(EVENTS_JSON_PATH, "w", encoding="utf-8") as f:
+    tmp_path = EVENTS_JSON_PATH + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(events, f, indent=2, ensure_ascii=False)
+    os.replace(tmp_path, EVENTS_JSON_PATH)
 
     print(f"✅ [Event Scraper] Generated {len(events)} events → {EVENTS_JSON_PATH}")
     return events

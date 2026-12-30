@@ -130,8 +130,13 @@ def update_global_intelligence():
             elif days_diff <= 14:
                 status = "Imminent"
             
+            if evt.get("date_status") not in ("official", "scraped"):
+                status = "Unconfirmed"
+
             # Use deepcopy to avoid mutating the source data
             evt_copy = copy.deepcopy(evt)
+            evt_copy.setdefault('date_status', 'unverified')
+            evt_copy.setdefault('date_source', None)
             evt_copy['status'] = status
             evt_copy['days_to_go'] = days_diff
             display_events.append(evt_copy)

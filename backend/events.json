@@ -25,7 +25,9 @@
         ],
         "tw_sector": "網通設備"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "NVIDIA GTC 大會 2026",
@@ -54,7 +56,9 @@
         ],
         "tw_sector": "伺服器代工"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "Google I/O 開發者大會 2026",
@@ -72,7 +76,9 @@
         ],
         "tw_sector": "安卓生態系"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "Computex 台北國際電腦展 2026",
@@ -100,7 +106,9 @@
         ],
         "tw_sector": "HPC 運算"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "Apple WWDC 開發者大會 2026",
@@ -119,7 +127,9 @@
         ],
         "tw_sector": "蘋果供應鏈"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "IFA 柏林消費電子展 2026",
@@ -137,7 +147,9 @@
         ],
         "tw_sector": "消費電子"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "CES 消費電子展 2026",
@@ -165,12 +177,14 @@
         ],
         "tw_sector": "PC 供應鏈"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "CES 消費電子展 2027",
-    "date": "2027-01-11",
-    "end_date": "2027-01-14",
+    "date": "2027-01-06",
+    "end_date": "2027-01-09",
     "theme": "AI 硬體 / 智慧家庭 / 電動車",
     "description": "全球最大消費電子展。聚焦 AI PC、穿戴裝置與車用電子新品發表。",
     "supply_chain": [
@@ -193,12 +207,14 @@
         ],
         "tw_sector": "PC 供應鏈"
       }
-    ]
+    ],
+    "date_source": "https://www.ces.tech/About-CES/About-CES/",
+    "date_status": "official"
   },
   {
     "event": "MWC 世界行動通訊大會 2027",
-    "date": "2027-02-08",
-    "end_date": "2027-02-11",
+    "date": "2027-03-01",
+    "end_date": "2027-03-04",
     "theme": "6G / Wi-Fi 7 / 邊緣 AI",
     "description": "全球最大通訊展。聚焦非地面網路 (NTN) 與終端 AI 應用。觀察網通設備升級潮。",
     "supply_chain": [
@@ -221,12 +237,14 @@
         ],
         "tw_sector": "網通設備"
       }
-    ]
+    ],
+    "date_source": "https://www.mwcbarcelona.com/about",
+    "date_status": "official"
   },
   {
     "event": "NVIDIA GTC 大會 2027",
-    "date": "2027-03-08",
-    "end_date": "2027-03-11",
+    "date": "2027-03-15",
+    "end_date": "2027-03-18",
     "theme": "Blackwell Ultra / Rubin GPU / AI 推論",
     "description": "AI 界的伍茲塔克。黃仁勳揭曉下一代 AI 推論晶片與 Sovereign AI 戰略。",
     "supply_chain": [
@@ -250,7 +268,9 @@
         ],
         "tw_sector": "伺服器代工"
       }
-    ]
+    ],
+    "date_source": "https://www.nvidia.com/gtc/faq/",
+    "date_status": "official"
   },
   {
     "event": "Google I/O 開發者大會 2027",
@@ -268,7 +288,9 @@
         ],
         "tw_sector": "安卓生態系"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "Computex 台北國際電腦展 2027",
@@ -296,7 +318,9 @@
         ],
         "tw_sector": "HPC 運算"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "Apple WWDC 開發者大會 2027",
@@ -315,7 +339,9 @@
         ],
         "tw_sector": "蘋果供應鏈"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   },
   {
     "event": "IFA 柏林消費電子展 2027",
@@ -333,6 +359,8 @@
         ],
         "tw_sector": "消費電子"
       }
-    ]
+    ],
+    "date_status": "unverified",
+    "date_source": null
   }
 ]

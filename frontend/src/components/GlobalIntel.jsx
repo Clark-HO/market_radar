@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, TrendingUp, AlertTriangle, Zap, Clock, Activity, ArrowRight, ArrowDown, HelpCircle, X } from 'lucide-react';
 
+const isSourcedDate = (event) => ['official', 'scraped'].includes(event.date_status);
+const dateLabel = (event) => {
+    if (event.date_status === 'official') return '官方已確認';
+    if (event.date_status === 'scraped') return '官網擷取';
+    if (event.date_status === 'estimated') return '估計日期（待確認）';
+    return '日期來源待確認';
+};
+
 const GlobalIntel = () => {
     const [data, setData] = useState(null);
     const [error, setError] = useState(null);
@@ -17,7 +25,7 @@ const GlobalIntel = () => {
             .then(d => {
                 setData(d);
                 if (d.events && d.events.length > 0) {
-                    const imminent = d.events.find(e => e.status === 'Imminent');
+                    const imminent = d.events.find(e => isSourcedDate(e) && e.status === 'Imminent');
                     setSelectedEvent(imminent || d.events[0]);
                 }
             })
@@ -76,7 +84,7 @@ const GlobalIntel = () => {
                 <div className="flex overflow-x-auto space-x-4 md:space-x-6 pb-6 md:pb-8 px-2 md:px-4 scrollbar-none snap-x snap-mandatory">
                     {data.events.map((evt, idx) => {
                         const isSelected = selectedEvent && selectedEvent.event === evt.event;
-                        const isImminent = evt.status === 'Imminent';
+                        const isImminent = isSourcedDate(evt) && evt.status === 'Imminent';
 
                         // Translate Status
                         let statusText = evt.status;
@@ -84,6 +92,7 @@ const GlobalIntel = () => {
                         if (evt.status === "Upcoming") statusText = "即將到來";
                         if (evt.status === "Ongoing") statusText = "進行中";
                         if (evt.status === "Finished") statusText = "已結束";
+                        if (!isSourcedDate(evt)) statusText = "日期待確認";
 
                         return (
                             <div
@@ -103,20 +112,20 @@ const GlobalIntel = () => {
 
                                 <div className="flex justify-between items-start mb-3 relative z-10">
                                     <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${isImminent ? 'bg-yellow-500/20 text-yellow-500 border border-yellow-500/30'
-                                        : evt.status === 'Ongoing' ? 'bg-green-500/20 text-green-500 border border-green-500/30'
+                                        : isSourcedDate(evt) && evt.status === 'Ongoing' ? 'bg-green-500/20 text-green-500 border border-green-500/30'
                                             : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                                         }`}>
                                         {statusText}
                                     </span>
                                     <span className={`text-xs font-mono flex items-center gap-1.5 ${isImminent ? 'text-yellow-500 font-bold' : 'text-slate-500'}`}>
-                                        <Clock size={12} /> 倒數 {evt.days_to_go} 天
+                                        <Clock size={12} /> {isSourcedDate(evt) ? `倒數 ${evt.days_to_go} 天` : "暫不倒數"}
                                     </span>
                                 </div>
 
                                 <h3 className={`font-bold text-base md:text-lg truncate mb-1 relative z-10 ${isSelected ? 'text-white' : 'text-slate-200'}`}>
                                     {evt.event}
                                 </h3>
-                                <div className="text-xs text-slate-500 font-mono mb-3 relative z-10">{evt.date}</div>
+                                <div className="text-xs text-slate-500 font-mono mb-3 relative z-10">{evt.date} · {dateLabel(evt)}</div>
 
                                 <div className="text-xs text-slate-400 border-t border-white/5 pt-3 line-clamp-2 relative z-10 group-hover/card:text-slate-300 transition-colors">
                                     {evt.theme}
@@ -151,6 +160,7 @@ const GlobalIntel = () => {
                                 <div className="bg-black/40 px-4 md:px-5 py-2 md:py-3 rounded-xl border border-white/5 flex flex-col flex-1 md:flex-none">
                                     <span className="text-slate-500 text-[10px] uppercase tracking-widest mb-1">展會日期</span>
                                     <span className="text-slate-200 font-mono text-sm md:text-base">{selectedEvent.date} ~ {selectedEvent.end_date}</span>
+                                    <span className="text-xs text-slate-400 mt-1">{dateLabel(selectedEvent)}</span>
                                 </div>
                             </div>
                         </div>
